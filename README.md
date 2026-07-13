@@ -8,6 +8,7 @@ A small Chrome extension that improves the Finviz chart toolbar workflow.
 
 When using the website's built-in `Measure` tool:
 
+- Press `Ctrl+Q` to trigger the website's `Measure` button.
 - Click the website's `Measure` button to enter measure mode.
 - Left-click once on the chart to start measuring.
 - Move the mouse to preview the measurement.
@@ -18,6 +19,7 @@ When using the website's built-in `Measure` tool:
 
 使用网站自带的 `Measure` 测量工具时：
 
+- 按 `Ctrl+Q`，等同于点击网站自带的 `Measure` 按钮。
 - 点击网站自带的 `Measure` 按钮进入测量模式。
 - 在图表上左键点击一次，开始测量。
 - 移动鼠标预览测量结果。

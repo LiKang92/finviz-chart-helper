@@ -27,6 +27,7 @@
   document.addEventListener("mousedown", onMouseDown, true);
   document.addEventListener("click", onClick, true);
   document.addEventListener("contextmenu", onContextMenu, true);
+  document.addEventListener("keydown", onKeyDown, true);
 
   function onPointerDown(event) {
     handleMouseStart(event);
@@ -118,6 +119,33 @@
     if (state.measureMode) {
       cancelWebsiteMeasurement(event);
     }
+  }
+
+  function onKeyDown(event) {
+    if (!isMeasureShortcut(event) || event.repeat || isEditableTarget(event.target)) {
+      return;
+    }
+
+    const measureButton = findMeasureButton();
+    if (!measureButton) {
+      return;
+    }
+
+    swallowEvent(event);
+    clickToolbarButton(measureButton);
+  }
+
+  function isMeasureShortcut(event) {
+    return event.ctrlKey && !event.altKey && !event.metaKey && event.key.toLowerCase() === "q";
+  }
+
+  function isEditableTarget(target) {
+    if (!(target instanceof Element)) {
+      return false;
+    }
+
+    const editable = target.closest("input, textarea, select, [contenteditable]");
+    return Boolean(editable && editable.getAttribute("contenteditable") !== "false");
   }
 
   function trackLeftClickProgress() {
